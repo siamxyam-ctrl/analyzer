@@ -1,0 +1,8 @@
+{
+  "name": "Question Intelligence",
+  "description": "Previous-year exam question paper intelligence platform with question extraction, topic classification, similarity clustering, and importance scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
