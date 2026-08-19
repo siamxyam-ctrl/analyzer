@@ -67,10 +67,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Right Action Controls */}
           <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* AI / NLP Engine Indicator */}
+            {/* AI / NLP Engine Selector */}
             <button
               onClick={onToggleProvider}
-              title={config?.isAiEnabled ? "Using Gemini AI Engine (Click to switch to offline Deterministic NLP)" : "Using Fast Offline Deterministic NLP Engine (100% Free)"}
+              title="Click to cycle AI / NLP Engine (Free Public AI, Offline Deterministic, or Gemini)"
               className={`hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 config?.isAiEnabled
                   ? 'bg-emerald-950/70 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60'
@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Cpu className="w-3.5 h-3.5" />
-              <span>{config?.isAiEnabled ? 'Gemini AI Active' : 'Deterministic NLP (Free)'}</span>
+              <span>{config?.activeProvider ? (config.activeProvider.includes('Free') ? 'Free Public AI (No Key)' : config.activeProvider.includes('Gemini') ? 'Gemini AI' : 'Offline NLP (Free)') : 'Free Public AI'}</span>
             </button>
 
             {/* Quick Compare Tool */}

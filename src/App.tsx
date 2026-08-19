@@ -168,11 +168,19 @@ export default function App() {
   };
 
   const handleToggleProvider = async () => {
-    const nextMode = config?.isAiEnabled ? 'deterministic' : 'ai';
+    let nextMode: 'deterministic' | 'free_ai' | 'gemini' = 'free_ai';
+    if (config?.activeProvider.includes('Free Public')) {
+      nextMode = 'deterministic';
+    } else if (config?.activeProvider.includes('Deterministic')) {
+      nextMode = config.geminiKeyConfigured ? 'gemini' : 'free_ai';
+    } else {
+      nextMode = 'free_ai';
+    }
+
     try {
       const res = await api.setMode(nextMode);
       setConfig(prev => prev ? { ...prev, isAiEnabled: res.isAiEnabled, activeProvider: res.activeProvider } : null);
-      showToast(`Switched engine to: ${res.activeProvider}`, 'info');
+      showToast(`Active: ${res.activeProvider}`, 'info');
     } catch (e) {
       console.error(e);
     }

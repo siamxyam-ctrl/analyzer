@@ -12,7 +12,7 @@ import type { ExamPaper, ExtractedQuestion, FilterState } from './src/types.js';
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
 // Body parsers
 app.use(express.json({ limit: '25mb' }));
@@ -56,8 +56,9 @@ app.get('/api/config', (req, res) => {
 });
 
 app.post('/api/config/mode', (req, res) => {
-  const { mode } = req.body; // 'deterministic' | 'ai'
-  const updated = setProviderMode(mode === 'ai' ? 'ai' : 'deterministic');
+  const { mode } = req.body; // 'deterministic' | 'free_ai' | 'gemini'
+  const targetMode = (mode === 'gemini' || mode === 'free_ai' || mode === 'deterministic') ? mode : 'free_ai';
+  const updated = setProviderMode(targetMode);
   res.json({
     activeProvider: updated.name,
     isAiEnabled: updated.isAiEnabled
